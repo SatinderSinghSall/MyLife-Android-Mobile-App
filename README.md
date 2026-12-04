@@ -1,306 +1,249 @@
 # MyLife - Personal Life Manager
 
----
+- Android Mobile App (Full-Stack)
 
-## Android Mobile App (Full-Stack)
+**Your life, organized in one place.**
 
-```{=html}
-<p align="center">
-```
+An all-in-one personal assistant with a native Android app and a
+cloud-backed REST API.
 
-`<strong>`{=html}Your life, organized in one
-place.`</strong>`{=html}`<br/>`{=html} An all-in-one personal assistant
-with an Android application and a cloud-backed REST API.
-
-```{=html}
-</p>
-```
-
-```{=html}
-<p align="center">
-```
-
-![Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Android-Kotlin%20%2B%20Compose-7F52FF)
+![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Android-Kotlin%20%2B%20Compose-7F52FF?logo=kotlin&logoColor=white)
 ![Backend](https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-339933?logo=nodedotjs&logoColor=white)
 ![Database](https://img.shields.io/badge/Database-MongoDB-47A248?logo=mongodb&logoColor=white)
-
-```{=html}
-</p>
-```
-
-MyLife is an all-in-one personal assistant designed to help users manage
-everyday responsibilities from one place. It combines productivity,
-planning, finance, personal writing and document organization in a
-modern Android experience.
-
-This repository contains the Android application, Node.js backend and
-project documentation.
-
-## Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Technology stack](#technology-stack)
-- [Architecture](#architecture)
-- [Repository structure](#repository-structure)
-- [Android application](#android-application)
-- [Backend application](#backend-application)
-- [Authentication and security](#authentication-and-security)
-- [Data and storage](#data-and-storage)
-- [API conventions](#api-conventions)
-- [Local setup](#local-setup)
-- [Environment variables](#environment-variables)
-- [Running the project](#running-the-project)
-- [Testing](#testing)
-- [Deployment](#deployment)
-- [Development stages](#development-stages)
-- [Contributing](#contributing)
-- [License](#license)
+![Architecture](https://img.shields.io/badge/Architecture-Full--Stack-blue)
 
 ---
 
 ## Overview
 
-MyLife is built around connected personal-management modules. Users sign
-in to their own account and manage tasks, reminders, events, goals,
-habits, finances, notes, journal entries and documents.
+**MyLife** brings everyday personal-management tools together in one
+application. It is designed to help users plan their time, manage
+responsibilities, track finances and goals, build habits, keep personal
+notes and journal entries, and organize important documents.
 
-### Product principles
+This repository is a full-stack monorepo containing:
 
-- One place for everyday personal workflows.
-- User-scoped data and account separation.
-- Cloud-backed application data.
-- Mobile-first Android experience.
-- Consistent Material 3 Expressive design.
-- Clear loading, empty, success and error states.
-- Secure email/password account access.
+- **`mylife-android/`** --- native Android application built with
+  Kotlin and Jetpack Compose.
+- **`mylife-backend/`** --- JavaScript REST API built with Node.js and
+  Express.
+- **`documentation/`** --- project documentation and technical
+  resources.
 
-## Features
+The application uses a cloud-backed data model. Android stores only the
+local information needed for app preferences and authentication state;
+primary personal records are managed through the backend.
 
-The following describes the complete product feature scope, including
-Stage 5 (Notes, Journal and Documents).
+> **Project status:** This README describes the product scope and the
+> current repository organization. It does not imply that every listed
+> workflow is complete or production-ready. Check the implementation and
+> test each module before relying on it.
 
-### 1. Authentication and account access
+## Contents
 
-- Email and password registration and login.
-- Email OTP verification.
-- Forgot-password and password-reset flows.
-- JWT access and refresh token authentication.
-- Authenticated API requests.
-- Logout and session management.
-- Multiple independent user accounts.
-
-Google Sign-In is intentionally excluded from the current scope.
-
-### 2. Dashboard
-
-- Central overview of personal activity.
-- Quick access to feature modules.
-- At-a-glance productivity information.
-- A unified starting point for daily planning.
-
-### 3. Task management
-
-- Create, view, edit and delete tasks.
-- Track task status and priority.
-- Organize everyday work.
-- Review pending and completed tasks.
-
-### 4. Reminders and notifications
-
-- Create and manage reminders.
-- Schedule reminder dates and times.
-- Receive notification updates.
-- Backend reminder scheduling.
-
-### 5. Calendar and events
-
-- View personal events by date.
-- Create and edit events.
-- Organize upcoming commitments.
-- Keep planned activities in one calendar workflow.
-
-### 6. Expense tracking and finance
-
-- Record income and expenses.
-- Organize transactions by category.
-- View transaction details.
-- Manage finance categories.
-- Review financial analytics and summaries.
-
-### 7. Goal tracking
-
-- Create and manage goals.
-- Define targets and track progress.
-- View goal details.
-- Update progress over time.
-
-### 8. Habit tracking
-
-- Create and manage habits.
-- Record habit activity.
-- Review habit details and consistency.
-- Track progress through habit logs.
-
-### 9. Notes
-
-- Create, view, edit and delete notes.
-- Keep useful information in a personal workspace.
-- Search and organize notes.
-- Quickly revisit saved information.
-
-### 10. Journal
-
-- Create daily journal entries.
-- Browse entries over time.
-- Revisit and edit previous entries.
-- Keep personal reflections separate from general notes.
-
-### 11. Documents
-
-- Upload and store personal documents.
-- Browse document records.
-- View document details and metadata.
-- Retrieve or download stored files.
-- Delete documents when no longer needed.
-
-### 12. Profile and settings
-
-- View and edit profile information.
-- Manage application preferences.
-- Configure light, dark and system theme preferences.
-- Configure supported timezone, currency and date-format preferences.
-- Manage notification preferences.
-
-### 13. Devices and sessions
-
-- Register and view devices associated with an account.
-- Review session information.
-- Manage device records.
-- Sign out of active sessions where supported by the backend.
-
-> This README documents the intended complete product scope. Verify
-> individual workflows against the current code and API before treating
-> them as production-ready.
-
-## Technology stack
+- [Product features](#product-features)
+- [Technology stack](#technology-stack)
+- [System architecture](#system-architecture)
+- [Repository layout](#repository-layout)
+- [Android application](#android-application)
+- [Backend API](#backend-api)
+- [Authentication and security](#authentication-and-security)
+- [Data and file storage](#data-and-file-storage)
+- [API conventions](#api-conventions)
+- [Getting started](#getting-started)
+- [Environment configuration](#environment-configuration)
+- [Running the application](#running-the-application)
+- [Development workflow](#development-workflow)
+- [Testing](#testing)
+- [Deployment considerations](#deployment-considerations)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
+
+## Product features
+
+The following sections describe the intended MyLife feature set.
+Implementation status may vary by module.
+
+---
+
+Module Purpose Planned capabilities
+
+---
+
+Authentication Account access Email/password, email
+OTP verification,
+password recovery and
+session handling
+
+Dashboard Daily overview Productivity summary
+and shortcuts to
+personal modules
+
+Tasks Work organization Create, edit, delete,
+prioritize and track
+tasks
+
+Reminders Time-based prompts Schedule and manage
+reminders with
+notification support
+
+Calendar & events Schedule management Create and edit events
+and review upcoming
+commitments
+
+Finance Personal finance Record income and
+expenses, categorize
+transactions and view
+analytics
+
+Goals Long-term progress Set goals, define
+targets and track
+progress
+
+Habits Routine building Create habits, record
+activity and review
+consistency
+
+Notes Quick information Create, edit, search
+capture and organize personal
+notes
+
+Journal Personal reflection Write, browse and
+revisit journal entries
+
+Documents File organization Upload, browse,
+retrieve and delete
+personal documents
+
+Profile & settings Personal preferences Edit profile, configure
+preferences and choose
+app theme
+
+Devices & sessions Account security Review registered
+devices and available
+session controls
+
+---
+
+### Authentication scope
+
+The current authentication plan uses **email and password with email OTP
+verification**. Google Sign-In is intentionally outside the current
+scope.
+
+### Notes, Journal and Documents
+
+These modules are included in the complete product scope. Their backend
+and Android workflows should be verified against the current
+implementation before being described as finished.
+
+---
+
+## Technology stack
 
 Area Technology
 
 ---
 
 Android language Kotlin
-
 Android UI Jetpack Compose
-
 Design system Material 3 Expressive
-
 Android architecture Feature-oriented, ViewModel-based
-
-Async work Kotlin Coroutines and Flow
-
+Asynchronous operations Kotlin Coroutines and Flow
 Navigation Navigation Compose
-
 Dependency injection Hilt
-
 Networking Retrofit and OkHttp
-
-Serialization Kotlin serialization
-
-Secure local token storage DataStore and Android
-Keystore-backed encryption
-
+Serialization Kotlin Serialization
+Local preferences and auth state DataStore
 Backend runtime Node.js
-
 Backend language JavaScript
-
-Backend framework Express
-
+Backend framework Express.js
 Database MongoDB
-
 ODM Mongoose
-
 Authentication JWT access and refresh tokens
-
 Email delivery Nodemailer
-
 File uploads Multer-based upload handling
-
 API documentation Swagger / OpenAPI configuration
+
+Dependency versions are maintained in the Android Gradle version catalog
+and the backend `package.json` / lockfile.
 
 ---
 
-Dependency versions are maintained in the Android Gradle version catalog
-and backend `package.json` / lockfile.
+## System architecture
 
-## Architecture
-
-MyLife follows a client-server architecture.
+MyLife follows a client-server architecture. The Android application
+communicates with the backend through a JSON REST API. The backend
+handles authentication, authorization, validation, persistence and
+supporting services.
 
 ```text
 ┌─────────────────────────────────────────────┐
-│              Android application            │
+│              ANDROID APPLICATION            │
 │                                             │
-│  Jetpack Compose UI                         │
-│       ↓                                     │
-│  ViewModels + UI State                      │
-│       ↓                                     │
+│  Jetpack Compose screens                    │
+│              ↓                              │
+│  ViewModels and UI state                    │
+│              ↓                              │
 │  Repositories                               │
-│       ↓                                     │
+│              ↓                              │
 │  Retrofit / OkHttp                          │
-│       ↓                                     │
-│  Secure token storage                       │
-└─────────────────────┬───────────────────────┘
-                      │ HTTPS / JSON REST API
-                      ▼
-┌─────────────────────────────────────────────┐
-│               Node.js backend               │
+│              ↓                              │
+│  Local preference and token storage         │
+└──────────────────────┬──────────────────────┘
+                       │
+                 JSON REST API
+                       │
+┌──────────────────────▼──────────────────────┐
+│                NODE.JS BACKEND              │
 │                                             │
 │  Express routes                             │
-│       ↓                                     │
-│  Validation + authentication middleware     │
-│       ↓                                     │
-│  Controllers / services                     │
-│       ↓                                     │
+│              ↓                              │
+│  Authentication and validation middleware  │
+│              ↓                              │
+│  Controllers and services                   │
+│              ↓                              │
 │  Mongoose models                            │
-│       ↓                                     │
+│              ↓                              │
 │  MongoDB                                    │
 │                                             │
-│  Email • File storage • Token service        │
+│  Email • Token service • File storage       │
 │  Reminder scheduler                         │
 └─────────────────────────────────────────────┘
 ```
 
 ### Android request flow
 
-1.  A Compose screen displays state and collects user actions.
-2.  The screen calls its ViewModel.
-3.  The ViewModel launches coroutine work and updates observable state.
+1.  A Compose screen displays data and collects user actions.
+2.  The screen delegates actions to its ViewModel.
+3.  The ViewModel performs asynchronous work and updates observable UI
+    state.
 4.  The repository calls the Retrofit API service.
 5.  The network layer attaches authentication credentials when required.
-6.  The backend validates and authorizes the request.
-7.  The result flows back to the ViewModel and the UI is updated.
+6.  The backend processes the request and returns a response.
+7.  The result is reflected in the ViewModel and UI.
 
 ### Backend request flow
 
 1.  Express receives an HTTP request.
-2.  Route middleware validates and authenticates it where required.
-3.  A controller delegates work to the appropriate service or model.
+2.  Middleware validates the request and authenticates it where
+    required.
+3.  A controller delegates work to the relevant service or model.
 4.  Mongoose reads or updates MongoDB.
 5.  The API returns a JSON response.
-6.  Central error middleware handles unexpected failures.
+6.  Centralized error middleware handles unexpected failures.
 
-## Repository structure
+---
+
+## Repository layout
 
 ```text
 MyLife App/
-│
-├── README.md
 ├── documentation/
-│
 ├── mylife-android/
 │   ├── app/
 │   │   └── src/
@@ -348,106 +291,141 @@ MyLife App/
 │   │       └── androidTest/
 │   ├── gradle/
 │   ├── build.gradle.kts
+│   ├── gradle.properties
+│   ├── gradlew
+│   ├── gradlew.bat
 │   └── settings.gradle.kts
 │
-└── mylife-backend/
-    ├── src/
-    │   ├── config/
-    │   ├── docs/
-    │   ├── jobs/
-    │   ├── middleware/
-    │   ├── modules/
-    │   │   ├── auth/
-    │   │   ├── categories/
-    │   │   ├── dashboard/
-    │   │   ├── devices/
-    │   │   ├── documents/
-    │   │   ├── events/
-    │   │   ├── goals/
-    │   │   ├── habits/
-    │   │   ├── journal/
-    │   │   ├── notes/
-    │   │   ├── notifications/
-    │   │   ├── reminders/
-    │   │   ├── tasks/
-    │   │   ├── transactions/
-    │   │   ├── users/
-    │   │   ├── crud.routes.js
-    │   │   └── crud.schemas.js
-    │   ├── services/
-    │   │   ├── email/
-    │   │   ├── storage/
-    │   │   └── token/
-    │   ├── utils/
-    │   ├── app.js
-    │   └── server.js
-    ├── storage/
-    ├── tests/
-    ├── postman/
-    ├── scripts/
-    └── package.json
+├── mylife-backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── docs/
+│   │   ├── jobs/
+│   │   ├── middleware/
+│   │   ├── modules/
+│   │   │   ├── auth/
+│   │   │   ├── categories/
+│   │   │   ├── dashboard/
+│   │   │   ├── devices/
+│   │   │   ├── documents/
+│   │   │   ├── events/
+│   │   │   ├── goals/
+│   │   │   ├── habits/
+│   │   │   ├── journal/
+│   │   │   ├── notes/
+│   │   │   ├── notifications/
+│   │   │   ├── reminders/
+│   │   │   ├── tasks/
+│   │   │   ├── transactions/
+│   │   │   ├── users/
+│   │   │   ├── crud.routes.js
+│   │   │   └── crud.schemas.js
+│   │   ├── services/
+│   │   │   ├── email/
+│   │   │   ├── storage/
+│   │   │   └── token/
+│   │   ├── utils/
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── postman/
+│   ├── scripts/
+│   ├── storage/
+│   ├── tests/
+│   │   ├── integration/
+│   │   └── unit/
+│   ├── package.json
+│   └── README.md
+├── .gitignore
+└── README.md
 ```
 
-This is a high-level map based on the current project organization.
-Feature folders may contain additional files as development continues.
+This is a high-level map of the current repository. Feature folders may
+gain additional files as development continues.
+
+---
 
 ## Android application
 
 **Application package:** `com.mylife.app`
 
-The Android project separates shared infrastructure from feature
-modules.
+The Android project separates shared infrastructure from
+feature-specific code.
 
-### Shared layers
+### Shared packages
 
-- `core/network`: API configuration, Retrofit service, authentication
-  interceptor, token authenticator and network result handling.
-- `core/navigation`: application destinations and navigation graph.
-- `core/datastore`: persistent application preferences.
-- `core/designsystem`: reusable UI components, theme and typography.
-- `data/local`: local app data such as authentication tokens.
-- `data/remote`: remote API definitions.
-- `data/repository`: shared data access.
-- `domain`: domain models, repository contracts and use cases.
-- `di`: dependency injection.
-- `ui/theme`: color, shape, typography and Material theme.
+---
+
+Package Responsibility
+
+---
+
+`core/network` API configuration, Retrofit
+service, auth interceptor, token
+authenticator and network result
+handling
+
+`core/navigation` App destinations and navigation
+graph
+
+`core/datastore` Persistent application preferences
+
+`core/designsystem` Reusable UI components, theme and
+typography
+
+`data/local` Local app data such as
+authentication tokens
+
+`data/remote` Remote API definitions
+
+`data/repository` Shared data access
+
+`domain` Domain models, repository contracts
+and use cases
+
+`di` Dependency injection
+
+`ui/theme` Colors, shapes, typography and
+Material theme
+
+---
 
 ### Feature organization
 
-A feature can contain:
+A feature may contain:
 
-- `data/model`: request and response models.
-- `data`: repository implementation and remote data access.
-- Compose screens and presentation components.
-- A ViewModel for screen state and user actions.
-- UI state for loading, content, errors and action feedback.
+- **Models** for API requests and responses.
+- **Repositories** for data access and API communication.
+- **ViewModels** for screen state and user actions.
+- **UI state** for loading, content, errors and action feedback.
+- **Compose screens** and reusable presentation components.
 
-### UI standards
+### UI quality standards
 
-Screens should consistently provide:
+The intended UI experience emphasizes:
 
-- Initial loading and refresh states.
-- Skeleton placeholders where useful.
-- Helpful empty states.
-- Clear error messages and retry actions.
-- Disabled controls during submissions.
-- Button-level loading indicators.
+- Consistent Material 3 Expressive styling.
+- Light, dark and system theme support.
 - Responsive layouts and correct scrolling.
+- Clear loading, empty, success and error states.
+- Skeleton placeholders where useful.
+- Retry actions for recoverable errors.
+- Disabled controls and progress indicators during submissions.
 - Accessible labels and touch targets.
-- Light and dark theme support.
 
-## Backend application
+---
 
-The backend lives in `mylife-backend/` and exposes REST APIs to the
-Android app.
+## Backend API
+
+The backend lives in `mylife-backend/` and exposes REST endpoints to the
+Android application.
 
 ### Backend responsibilities
 
 - Authentication and account management.
-- User-scoped CRUD operations.
-- Request validation.
-- Database persistence.
-- Email OTP delivery.
+- User-scoped data operations.
+- Request validation and authorization.
+- MongoDB persistence through Mongoose.
+- Email OTP delivery through Nodemailer.
 - Refresh-token lifecycle management.
 - Document upload and storage.
 - Reminder scheduling.
@@ -499,19 +477,22 @@ management
 
 ---
 
-Some modules use shared CRUD route/schema utilities; others have
+Some modules use shared CRUD route and schema utilities; others use
 dedicated controllers, services, validation and route files.
 
 ### Supporting services
 
-- `config/`: environment, database, logger and Swagger configuration.
-- `middleware/`: authentication, validation, error and not-found
+- `config/` --- environment, database, logger and Swagger
+  configuration.
+- `middleware/` --- authentication, validation, error and not-found
   handling.
-- `services/email/`: Nodemailer transport and email templates.
-- `services/storage/`: file storage implementation.
-- `services/token/`: token utilities.
-- `jobs/`: background jobs such as reminder scheduling.
-- `utils/`: shared application helpers.
+- `services/email/` --- Nodemailer transport and email templates.
+- `services/storage/` --- file storage implementation.
+- `services/token/` --- token utilities.
+- `jobs/` --- background jobs such as reminder scheduling.
+- `utils/` --- shared application helpers.
+
+---
 
 ## Authentication and security
 
@@ -522,8 +503,8 @@ email OTP verification.
 
 - The backend issues access and refresh tokens after successful
   authentication.
-- The Android client stores tokens using its secure local
-  token-storage implementation.
+- The Android client stores tokens using its local token-storage
+  implementation.
 - Authenticated API requests send the access token.
 - The refresh-token mechanism supports renewing expired access tokens.
 - Logout clears local authentication data and requests server-side
@@ -531,7 +512,7 @@ email OTP verification.
 
 ### Security practices
 
-- Keep secrets in environment variables, never in source control.
+- Keep secrets in environment variables; never commit them.
 - Use HTTPS in deployed environments.
 - Hash passwords on the backend.
 - Store refresh tokens securely on the server, preferably as hashes.
@@ -542,10 +523,12 @@ email OTP verification.
 - Use least-privilege database and storage credentials.
 - Keep dependencies updated.
 
-The Android app must never contain MongoDB credentials, SMTP credentials
-or JWT signing secrets.
+**Never place MongoDB credentials, SMTP credentials or JWT signing
+secrets in the Android application.**
 
-## Data and storage
+---
+
+## Data and file storage
 
 ### MongoDB
 
@@ -568,9 +551,10 @@ Protect file access with authorization checks.
 
 ### Android local storage
 
-Local storage is used for application preferences and secure
-authentication state. Primary personal data is cloud-backed through the
-API.
+Local storage is used for application preferences and authentication
+state. Primary personal data is cloud-backed through the API.
+
+---
 
 ## API conventions
 
@@ -578,12 +562,12 @@ API.
 
 The Android application communicates with the backend through Retrofit.
 
-HTTP method Purpose
+HTTP method Typical purpose
 
 ---
 
-`GET` Retrieve records
-`POST` Create a record or perform an action
+`GET` Retrieve resources
+`POST` Create a resource or perform an action
 `PATCH` Partially update a resource
 `PUT` Replace a resource where supported
 `DELETE` Delete a resource
@@ -602,60 +586,67 @@ List endpoints may also include a `results` field. The exact schema is
 defined by each backend route and should be mirrored by its Android
 response model.
 
-Swagger configuration is located under `src/config/swagger.js`; use the
-generated API documentation and route definitions as the source of truth
+Swagger configuration is located under `src/config/swagger.js`. Use the
+route definitions and generated API documentation as the source of truth
 for endpoint paths, request bodies and response models.
 
-## Local setup
+---
+
+## Getting started
 
 ### Prerequisites
+
+Install the following tools:
 
 - Git
 - Node.js (supported LTS release)
 - npm
-- MongoDB Community Server or a MongoDB deployment
+- MongoDB Community Server or access to a MongoDB deployment
 - Android Studio
 - Android SDK and an Android emulator
-- JDK version required by the Android Gradle configuration
+- The JDK version required by the Android Gradle configuration
 - VS Code or another backend editor
 
-### Clone the repository
+### 1. Clone the repository
 
 ```bash
 git clone <YOUR_GITHUB_REPOSITORY_URL>
 cd "MyLife App"
 ```
 
-Replace the placeholder with the actual GitHub repository URL.
+Replace the placeholder with your actual GitHub repository URL.
 
-### Backend setup
+### 2. Set up the backend
 
 ```bash
 cd mylife-backend
 npm install
 ```
 
-Create a `.env` file in `mylife-backend/`, configure it as described
-below, start MongoDB and run:
+Create a `.env` file in `mylife-backend/`, configure the variables
+described below, and make sure MongoDB is running.
+
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-The configured development port is `5000`, with API prefix `/api/v1`.
 Check `package.json` for the exact scripts available in your checkout.
 
-### Android setup
+### 3. Set up Android
 
-1.  Open `mylife-android/` in Android Studio.
+1.  Open the `mylife-android/` directory in Android Studio.
 2.  Allow Gradle sync to finish.
 3.  Configure the development API base URL.
-4.  Start an emulator or connect a physical device.
+4.  Start an emulator or connect a physical Android device.
 5.  Run the Android `app` configuration.
 
-## Environment variables
+---
 
-Create `mylife-backend/.env` locally. Do not commit it.
+## Environment configuration
+
+Create `mylife-backend/.env` locally. **Do not commit this file.**
 
 Example development configuration:
 
@@ -668,14 +659,14 @@ API_PREFIX=/api/v1
 # Database
 MONGODB_URI=mongodb://127.0.0.1:27017/mylife_db
 
-# JWT - replace both values with long, random secrets
+# JWT — replace both values with long, random secrets
 JWT_ACCESS_SECRET=replace_with_a_secure_random_secret
 JWT_REFRESH_SECRET=replace_with_another_secure_random_secret
 
 JWT_ACCESS_EXPIRES_IN=15m
 JWT_REFRESH_EXPIRES_IN=7d
 
-# Email - configure with your SMTP provider
+# Email — configure with your SMTP provider
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_SECURE=false
@@ -684,12 +675,14 @@ SMTP_PASS=your_email_app_password
 EMAIL_FROM=MyLife <your_email@example.com>
 ```
 
-The exact required variable names must match `src/config/environment.js`
-and the email transport implementation. Add any additional required
-variables from those files. Never use example secrets in a real
-deployment.
+> The exact required variable names must match
+> `src/config/environment.js` and the email transport implementation.
+> Add any additional required variables from those files. Never use
+> example secrets in a real deployment.
 
-## Running the project
+---
+
+## Running the application
 
 ### Start MongoDB
 
@@ -710,7 +703,7 @@ Local API base URL:
 http://localhost:5000/api/v1/
 ```
 
-### Start Android
+### Run Android
 
 Open `mylife-android/` in Android Studio, select an emulator and run the
 app.
@@ -720,23 +713,24 @@ app.
 The Android emulator uses `10.0.2.2` to reach the host computer's
 loopback interface.
 
-Use this development base URL when the backend runs on the same
-computer:
+When the backend runs on the same computer, use:
 
 ```text
 http://10.0.2.2:5000/api/v1/
 ```
 
 A physical Android device should use the computer's reachable LAN IP
-address instead, with both devices on a network that permits the
-connection.
+address, with both devices on a network that permits the connection.
 
 For production, configure the Android app to use the deployed HTTPS API
 URL.
 
+---
+
 ## Development workflow
 
-Build each feature in a backend-first, contract-aligned sequence:
+MyLife is developed using a **backend-first, contract-aligned
+workflow**:
 
 1.  Confirm the backend model, validation, routes, controller and
     service.
@@ -753,15 +747,17 @@ Build each feature in a backend-first, contract-aligned sequence:
 
 ### Main workstreams
 
-- Core productivity: tasks, reminders, calendar, habits and goals.
-- Finance: transactions, categories and analytics.
-- Account management: profile, settings, theme preferences, devices
-  and sessions.
-- Personal management: Notes, Journal and Documents.
+- **Core productivity:** tasks, reminders, calendar, habits and goals.
+- **Finance:** transactions, categories and analytics.
+- **Account management:** profile, settings, theme preferences,
+  devices and sessions.
+- **Personal management:** Notes, Journal and Documents.
+
+---
 
 ## Testing
 
-### Backend
+### Backend tests
 
 From `mylife-backend/`:
 
@@ -769,8 +765,8 @@ From `mylife-backend/`:
 npm test
 ```
 
-The repository includes unit and integration test directories. Add
-coverage for:
+The repository includes unit and integration test directories. Useful
+coverage areas include:
 
 - Authentication and OTP flows.
 - User authorization and data isolation.
@@ -783,12 +779,11 @@ coverage for:
 If the test script is not configured, check `package.json` and add the
 appropriate script before relying on this command.
 
-### Android
+### Android tests
 
-Run unit tests:
+Run unit tests from `mylife-android/`:
 
 ```bash
-cd mylife-android
 ./gradlew test
 ```
 
@@ -798,7 +793,7 @@ On Windows:
 .\gradlew.bat test
 ```
 
-Run instrumented tests on a connected emulator/device:
+Run instrumented tests on a connected emulator or device:
 
 ```powershell
 .\gradlew.bat connectedAndroidTest
@@ -807,7 +802,9 @@ Run instrumented tests on a connected emulator/device:
 Test registration, login, OTP verification, password reset, CRUD
 operations, network failures, loading states, session expiry and logout.
 
-## Deployment
+---
+
+## Deployment considerations
 
 ### Backend
 
@@ -829,7 +826,7 @@ operations, network failures, loading states, session expiry and logout.
 - Verify authentication, file access and error states against the
   production backend.
 
-### Production checklist
+### Production readiness checklist
 
 - [ ] Review authentication and authorization.
 - [ ] Verify per-user data isolation.
@@ -841,7 +838,9 @@ operations, network failures, loading states, session expiry and logout.
 - [ ] Test multiple Android screen sizes and API levels.
 - [ ] Review privacy policy and data-deletion behavior.
 
-## Development stages
+---
+
+## Roadmap
 
 ---
 
@@ -868,14 +867,16 @@ preferences, devices and sessions
 
 ---
 
-This README describes the complete target product scope. Track
-implementation status separately so documentation does not imply that an
-endpoint or workflow is production-ready before it has been implemented
-and tested.
+This roadmap describes the project workstreams. Track implementation and
+testing status separately; a module appearing in the roadmap or feature
+list does not mean it is complete.
+
+---
 
 ## Contributing
 
-Keep changes consistent with the existing architecture:
+Contributions and improvements should remain consistent with the
+existing architecture.
 
 - Prefer feature-oriented organization on Android.
 - Keep backend API contracts synchronized with Android models.
@@ -889,6 +890,8 @@ Keep changes consistent with the existing architecture:
 For larger changes, describe the problem, implementation approach and
 testing performed in the pull request.
 
+---
+
 ## License
 
 No license has been specified yet. All rights are reserved by the
@@ -896,13 +899,6 @@ project owner unless a license is added to this repository.
 
 ---
 
-```{=html}
-<p align="center">
-```
+**MyLife --- Your life, organized in one place.**
 
-`<strong>`{=html}MyLife`</strong>`{=html}`<br/>`{=html} Your life,
-organized in one place.
-
-```{=html}
-</p>
-```
+Built to bring your everyday personal workflows together.
