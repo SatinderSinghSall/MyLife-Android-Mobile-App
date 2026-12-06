@@ -7,8 +7,6 @@ import {
   Code2,
   ExternalLink,
   GitBranch,
-  Github,
-  HeartHandshake,
   Info,
   Lightbulb,
   Mail,
