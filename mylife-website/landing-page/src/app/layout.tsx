@@ -20,6 +20,10 @@ const metadataBase = siteConfig.url ? new URL(siteConfig.url) : undefined;
 export const metadata: Metadata = {
   metadataBase,
 
+  verification: {
+    google: "CLiuOeX7kVXX7mFQV5wkswIWOEorAvp-yr8K4co_IhE",
+  },
+
   title: {
     default: "MyLife Android App | Your Life, Organized",
     template: "%s | MyLife",
