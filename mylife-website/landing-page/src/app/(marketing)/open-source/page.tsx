@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -7,6 +8,7 @@ import {
   Code2,
   ExternalLink,
   GitBranch,
+  HeartHandshake,
   Info,
   Lightbulb,
   Mail,
