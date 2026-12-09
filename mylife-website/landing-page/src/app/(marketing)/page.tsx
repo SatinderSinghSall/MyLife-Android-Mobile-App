@@ -28,6 +28,8 @@ import { RoadmapPreview } from "@/components/sections/roadmap-preview";
 import { FAQPreview } from "@/components/sections/faq-preview";
 import { FinalCTA } from "@/components/sections/final-cta";
 
+import { HomeFeatureTour } from "@/components/sections/home-feature-tour";
+
 // ==========================================
 // HOMEPAGE
 // ==========================================
@@ -49,6 +51,8 @@ export const metadata = createPageMetadata({
 export default function HomePage() {
   return (
     <>
+      <HomeFeatureTour />
+
       {/* ==========================================
           SECTION 1: HERO
       ========================================== */}

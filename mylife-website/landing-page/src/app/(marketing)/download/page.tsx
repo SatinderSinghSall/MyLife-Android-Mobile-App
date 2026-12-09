@@ -17,6 +17,16 @@ import {
   Target,
   Bell,
   CircleHelp,
+  ArrowDownToLine,
+  BadgeCheck,
+  Bug,
+  Cookie,
+  LifeBuoy,
+  LockKeyhole,
+  Mail,
+  MessageSquare,
+  Scale,
+  Trash2,
 } from "lucide-react";
 
 const features = [
@@ -125,6 +135,450 @@ function AppIcon({ size = 42 }: { size?: number }) {
       height={size}
       className="rounded-xl"
     />
+  );
+}
+
+{
+  /* =========================================
+    BETA DOWNLOAD + OFFICIAL RESOURCES
+========================================= */
+}
+
+const supportLinks = [
+  {
+    title: "Frequently asked questions",
+    description: "Find answers to common questions about MyLife.",
+    href: "/faq",
+    icon: CircleHelp,
+  },
+  {
+    title: "Help center",
+    description: "Guides and help with using the application.",
+    href: "/help",
+    icon: LifeBuoy,
+  },
+  {
+    title: "Contact support",
+    description: "Get assistance from the MyLife team.",
+    href: "/support",
+    icon: MessageSquare,
+  },
+  {
+    title: "Contact us",
+    description: "Questions, enquiries and general communication.",
+    href: "/contact",
+    icon: Mail,
+  },
+  {
+    title: "Send feedback",
+    description: "Share ideas and suggestions with us.",
+    href: "/feedback",
+    icon: MessageSquare,
+  },
+  {
+    title: "Report an issue",
+    description: "Report bugs, errors or unexpected behaviour.",
+    href: "/report-issue",
+    icon: Bug,
+  },
+];
+
+const legalLinks = [
+  {
+    title: "Privacy policy",
+    description: "Learn how MyLife handles your information.",
+    href: "/privacy-policy",
+    icon: LockKeyhole,
+  },
+  {
+    title: "Terms of service",
+    description: "Understand the terms of using MyLife.",
+    href: "/terms",
+    icon: FileText,
+  },
+  {
+    title: "Data deletion",
+    description: "Learn how to request deletion of your data.",
+    href: "/data-deletion",
+    icon: Trash2,
+  },
+  {
+    title: "Cookie policy",
+    description: "Learn about cookies and website usage.",
+    href: "/cookie-policy",
+    icon: Cookie,
+  },
+  {
+    title: "Disclaimer",
+    description: "Important information about using MyLife.",
+    href: "/disclaimer",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Open-source licenses",
+    description: "Third-party software and license notices.",
+    href: "/licenses",
+    icon: Scale,
+  },
+];
+
+function DownloadAndResourcesSections() {
+  return (
+    <>
+      {/* =========================================
+          BETA DOWNLOAD SECTION
+      ========================================= */}
+      <section className="border-y border-[#E8E3F0] bg-[#F8F7FC]">
+        <div className="container section-padding py-5 sm:py-7 lg:py-8">
+          <div className="mx-auto max-w-6xl">
+            <div className="grid overflow-hidden rounded-2xl border border-[#E5DFF0] bg-white shadow-[0_8px_35px_rgba(44,29,75,0.06)] md:grid-cols-[1.45fr_0.85fr]">
+              {/* MAIN DOWNLOAD CONTENT */}
+              <div className="relative overflow-hidden p-5 sm:p-7 lg:p-9">
+                {/* Subtle decorative accent */}
+                <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[#F3EEFF] blur-3xl" />
+
+                <div className="relative">
+                  {/* Status */}
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#F0EBFF] px-3 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[#7046E8]">
+                      <span className="size-2 rounded-full bg-[#16A779]" />
+                      Google Play · Closed testing
+                    </span>
+
+                    <span className="rounded-full border border-[#EAE7F0] bg-white px-3 py-1.5 text-xs font-medium text-[#898397]">
+                      Early access
+                    </span>
+                  </div>
+
+                  {/* Heading */}
+                  <h2 className="mt-5 max-w-2xl text-3xl font-bold leading-[1.12] tracking-[-0.04em] text-[#211D2C] sm:text-4xl lg:text-[46px]">
+                    Be among the first to experience{" "}
+                    <span className="text-[#7046E8]">MyLife.</span>
+                  </h2>
+
+                  <p className="mt-4 max-w-2xl text-sm leading-7 text-[#716C80] sm:text-base">
+                    MyLife is currently in the closed-testing phase on Google
+                    Play Console. Our invited testers and early users are
+                    exploring the app, testing its features, reporting issues
+                    and helping us make MyLife better before the public release.
+                  </p>
+
+                  <p className="mt-3 max-w-2xl text-sm leading-7 text-[#716C80] sm:text-base">
+                    While we prepare for wider Google Play availability, Android
+                    users can get early access by downloading the MyLife APK
+                    directly from this official website.
+                  </p>
+
+                  {/* Download actions */}
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a
+                      href="/downloads/mylife-beta.apk"
+                      download
+                      className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[#7046E8] px-6 py-3.5 text-sm font-bold text-white shadow-[0_5px_15px_rgba(112,70,232,0.2)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#5D36CF] hover:shadow-[0_8px_22px_rgba(112,70,232,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7046E8] focus-visible:ring-offset-2"
+                    >
+                      <ArrowDownToLine size={20} />
+                      Download MyLife APK
+                      <ArrowRight
+                        size={17}
+                        className="transition-transform group-hover:translate-x-1"
+                      />
+                    </a>
+
+                    <Link
+                      href="/screenshots"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#E5E0ED] bg-white px-5 py-3.5 text-sm font-semibold text-[#302B3C] transition hover:border-[#BBA9F0] hover:bg-[#F9F7FF] hover:text-[#7046E8]"
+                    >
+                      <Smartphone size={19} />
+                      Explore app screenshots
+                      <ArrowUpRight size={16} />
+                    </Link>
+                  </div>
+
+                  {/* Availability notice */}
+                  <div className="mt-5 flex items-start gap-2.5 border-t border-[#EEEAF3] pt-4">
+                    <CheckCircle2
+                      size={17}
+                      className="mt-0.5 shrink-0 text-[#16A779]"
+                    />
+
+                    <p className="text-xs leading-5 text-[#898397] sm:text-sm">
+                      The official Google Play download link will be published
+                      here once MyLife becomes publicly available to everyone.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* DOWNLOAD SAFETY PANEL */}
+              <div className="border-t border-[#EAE7F0] bg-[#FAF9FD] p-5 sm:p-7 md:border-l md:border-t-0 lg:p-8">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#EDE8FF] text-[#7046E8]">
+                    <ShieldCheck size={27} strokeWidth={1.8} />
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-bold tracking-tight text-[#292434]">
+                      Download safely
+                    </h3>
+                    <p className="mt-1 text-xs text-[#898397] sm:text-sm">
+                      Important information before installing
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 space-y-5">
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#E9F8F1] text-[#139B68]">
+                      <BadgeCheck size={21} />
+                    </div>
+
+                    <div>
+                      <h4 className="text-sm font-bold text-[#302B3C]">
+                        Official download source
+                      </h4>
+                      <p className="mt-1 text-xs leading-5 text-[#777184] sm:text-sm">
+                        Download MyLife only from this official website. Avoid
+                        unofficial mirrors and modified APK files.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#E9F8F1] text-[#139B68]">
+                      <ShieldCheck size={21} />
+                    </div>
+
+                    <div>
+                      <h4 className="text-sm font-bold text-[#302B3C]">
+                        Original MyLife package
+                      </h4>
+                      <p className="mt-1 text-xs leading-5 text-[#777184] sm:text-sm">
+                        The APK is intended to be the original MyLife Android
+                        application package, not a third-party installer.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#F0EBFF] text-[#7046E8]">
+                      <Smartphone size={21} />
+                    </div>
+
+                    <div>
+                      <h4 className="text-sm font-bold text-[#302B3C]">
+                        Android installation
+                      </h4>
+                      <p className="mt-1 text-xs leading-5 text-[#777184] sm:text-sm">
+                        Android may display an installation warning for apps
+                        downloaded outside Google Play. Review the source and
+                        requested permissions before proceeding.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Security disclaimer */}
+                <div className="mt-6 rounded-xl border border-[#E6E0F0] bg-white p-4">
+                  <div className="flex items-center gap-2">
+                    <LockKeyhole size={16} className="text-[#7046E8]" />
+                    <p className="text-xs font-bold text-[#302B3C]">
+                      A note about security
+                    </p>
+                  </div>
+
+                  <p className="mt-2 text-xs leading-5 text-[#898397]">
+                    We take care to distribute the intended MyLife build.
+                    However, no downloaded file can be guaranteed completely
+                    free from security risks. Keep Google Play Protect enabled
+                    and use the public Google Play release when available.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================
+          SUPPORT & LEGAL RESOURCES
+      ========================================= */}
+      <section className="bg-white">
+        <div className="container section-padding py-5 sm:py-7 lg:py-8">
+          <div className="mx-auto max-w-6xl">
+            {/* SECTION HEADING */}
+            <div className="mb-5 flex flex-col gap-3 border-b border-[#EAE7F0] pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#7046E8]">
+                  OFFICIAL MYLIFE RESOURCES
+                </p>
+
+                <h2 className="mt-2 text-3xl font-bold leading-tight tracking-[-0.04em] text-[#211D2C] sm:text-4xl lg:text-[42px]">
+                  Help, support & transparency.
+                </h2>
+
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#777184] sm:text-base">
+                  Everything you need to get help, share feedback and understand
+                  how MyLife works.
+                </p>
+              </div>
+
+              <Link
+                href="/contact"
+                className="inline-flex w-fit shrink-0 items-center gap-2 pb-1 text-sm font-bold text-[#7046E8] transition hover:text-[#5530C5]"
+              >
+                Get in touch
+                <ArrowUpRight size={18} />
+              </Link>
+            </div>
+
+            {/* SUPPORT AND LEGAL PANELS */}
+            <div className="grid gap-4 lg:grid-cols-2">
+              {/* SUPPORT */}
+              <div className="overflow-hidden rounded-2xl border border-[#E7E1EF] bg-[#FCFBFE]">
+                <div className="flex items-center gap-4 border-b border-[#EAE7F0] px-5 py-5 sm:px-6">
+                  <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-[#EEE8FF] text-[#7046E8]">
+                    <LifeBuoy size={29} strokeWidth={1.8} />
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-bold tracking-tight text-[#292434] sm:text-2xl">
+                      Support & assistance
+                    </h3>
+
+                    <p className="mt-1 text-xs leading-5 text-[#898397] sm:text-sm">
+                      Need a hand? Find the right help here.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid gap-2 p-3 sm:grid-cols-2 sm:gap-2.5 sm:p-4">
+                  {supportLinks.map((item) => {
+                    const Icon = item.icon;
+
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="group flex min-h-[94px] min-w-0 items-center gap-3 rounded-xl border border-transparent bg-white px-3.5 py-3 transition duration-200 hover:border-[#D8CCF7] hover:bg-[#F6F2FF] hover:shadow-sm sm:px-4"
+                      >
+                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F0EBFF] text-[#7955DE] transition duration-200 group-hover:bg-[#7046E8] group-hover:text-white">
+                          <Icon size={23} strokeWidth={1.8} />
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <span className="block text-sm font-bold leading-5 text-[#302B3C] sm:text-[15px]">
+                            {item.title}
+                          </span>
+
+                          <span className="mt-1 block text-xs leading-[1.5] text-[#898397]">
+                            {item.description}
+                          </span>
+                        </div>
+
+                        <ArrowUpRight
+                          size={17}
+                          className="shrink-0 text-[#B5AEC1] transition duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#7046E8]"
+                        />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* LEGAL */}
+              <div className="overflow-hidden rounded-2xl border border-[#E7E1EF] bg-[#FCFBFE]">
+                <div className="flex items-center gap-4 border-b border-[#EAE7F0] px-5 py-5 sm:px-6">
+                  <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-[#EEE8FF] text-[#7046E8]">
+                    <Scale size={29} strokeWidth={1.8} />
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-bold tracking-tight text-[#292434] sm:text-2xl">
+                      Legal & privacy
+                    </h3>
+
+                    <p className="mt-1 text-xs leading-5 text-[#898397] sm:text-sm">
+                      Your information, rights and important policies.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid gap-2 p-3 sm:grid-cols-2 sm:gap-2.5 sm:p-4">
+                  {legalLinks.map((item) => {
+                    const Icon = item.icon;
+
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="group flex min-h-[94px] min-w-0 items-center gap-3 rounded-xl border border-transparent bg-white px-3.5 py-3 transition duration-200 hover:border-[#D8CCF7] hover:bg-[#F6F2FF] hover:shadow-sm sm:px-4"
+                      >
+                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F0EBFF] text-[#7955DE] transition duration-200 group-hover:bg-[#7046E8] group-hover:text-white">
+                          <Icon size={23} strokeWidth={1.8} />
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <span className="block text-sm font-bold leading-5 text-[#302B3C] sm:text-[15px]">
+                            {item.title}
+                          </span>
+
+                          <span className="mt-1 block text-xs leading-[1.5] text-[#898397]">
+                            {item.description}
+                          </span>
+                        </div>
+
+                        <ArrowUpRight
+                          size={17}
+                          className="shrink-0 text-[#B5AEC1] transition duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#7046E8]"
+                        />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* IMPORTANT POLICY NOTICE */}
+            <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#E8E3F0] bg-[#F9F8FC] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+              <div className="flex items-start gap-3">
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#EEE8FF] text-[#7046E8]">
+                  <ShieldCheck size={20} />
+                </div>
+
+                <div>
+                  <p className="text-sm font-bold text-[#302B3C]">
+                    Your privacy matters.
+                  </p>
+
+                  <p className="mt-1 text-xs leading-5 text-[#898397] sm:text-sm">
+                    Please review our Privacy Policy and Terms of Service before
+                    creating an account or using MyLife.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex shrink-0 flex-wrap gap-4 pl-12 sm:pl-0">
+                <Link
+                  href="/privacy-policy"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#7046E8] transition hover:text-[#5530C5] hover:underline sm:text-sm"
+                >
+                  Privacy policy
+                  <ArrowUpRight size={14} />
+                </Link>
+
+                <Link
+                  href="/terms"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#7046E8] transition hover:text-[#5530C5] hover:underline sm:text-sm"
+                >
+                  Terms of service
+                  <ArrowUpRight size={14} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -260,6 +714,8 @@ export default function DownloadPage() {
           </div>
         </div>
       </section>
+
+      <DownloadAndResourcesSections />
 
       {/* =========================================
           PRODUCT INTRODUCTION
