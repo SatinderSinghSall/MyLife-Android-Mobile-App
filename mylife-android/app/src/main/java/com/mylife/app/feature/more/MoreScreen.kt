@@ -16,6 +16,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 
 private data class MoreMenuItem(
     val title: String,
@@ -28,6 +34,78 @@ private data class MoreMenuSection(
     val title: String,
     val items: List<MoreMenuItem>
 )
+
+private val officialWebsiteGroups = listOf(
+    OfficialWebsiteGroup(
+        title = "Support",
+        links = listOf(
+            OfficialWebsiteLink("Frequently asked questions", "/faq"),
+            OfficialWebsiteLink("Help center", "/help"),
+            OfficialWebsiteLink("Support", "/support"),
+            OfficialWebsiteLink("Contact", "/contact"),
+            OfficialWebsiteLink("Send feedback", "/feedback"),
+            OfficialWebsiteLink("Report an issue", "/report-issue")
+        )
+    ),
+
+    OfficialWebsiteGroup(
+        title = "Legal",
+        links = listOf(
+            OfficialWebsiteLink("Privacy policy", "/privacy-policy"),
+            OfficialWebsiteLink("Terms of service", "/terms"),
+            OfficialWebsiteLink("Data deletion", "/data-deletion"),
+            OfficialWebsiteLink("Cookie policy", "/cookie-policy"),
+            OfficialWebsiteLink("Disclaimer", "/disclaimer"),
+            OfficialWebsiteLink("Licenses", "/licenses")
+        )
+    ),
+
+    OfficialWebsiteGroup(
+        title = "Product",
+        links = listOf(
+            OfficialWebsiteLink("All features", "/features"),
+            OfficialWebsiteLink("Dashboard", "/features/dashboard"),
+            OfficialWebsiteLink("Tasks", "/features/tasks"),
+            OfficialWebsiteLink("Reminders", "/features/reminders"),
+            OfficialWebsiteLink("Calendar", "/features/calendar"),
+            OfficialWebsiteLink("Finance", "/features/finance"),
+            OfficialWebsiteLink("Goals", "/features/goals"),
+            OfficialWebsiteLink("Habits", "/features/habits"),
+            OfficialWebsiteLink("Notes", "/features/notes"),
+            OfficialWebsiteLink("Journal", "/features/journal"),
+            OfficialWebsiteLink("Documents", "/features/documents"),
+            OfficialWebsiteLink("Screenshots", "/screenshots"),
+            OfficialWebsiteLink("Download MyLife", "/download")
+        )
+    ),
+
+    OfficialWebsiteGroup(
+        title = "Explore",
+        links = listOf(
+            OfficialWebsiteLink("About MyLife", "/about"),
+            OfficialWebsiteLink("Project overview", "/project"),
+            OfficialWebsiteLink("Developer", "/developer"),
+            OfficialWebsiteLink("Technology", "/technology"),
+            OfficialWebsiteLink("Architecture", "/architecture"),
+            OfficialWebsiteLink("Development roadmap", "/roadmap"),
+            OfficialWebsiteLink("Changelog", "/changelog"),
+            OfficialWebsiteLink("Open source", "/open-source")
+        )
+    ),
+)
+
+private data class OfficialWebsiteLink(
+    val title: String,
+    val path: String
+)
+
+private data class OfficialWebsiteGroup(
+    val title: String,
+    val links: List<OfficialWebsiteLink>
+)
+
+private const val MYLIFE_WEBSITE =
+    "https://my-life-android-mobile-app.vercel.app"
 
 @Composable
 fun MoreScreen(
@@ -146,8 +224,12 @@ fun MoreScreen(
         }
 
         item {
+            OfficialWebsitesSection()
+        }
+
+        item {
             Text(
-                text = "MyLife  •  Your personal space",
+                text = "MyLife  •  Your personal space  •  All in One App",
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 2.dp),
@@ -276,6 +358,370 @@ private fun MoreMenuRow(
             contentDescription = "Open ${item.title}",
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(21.dp)
+        )
+    }
+}
+
+
+@Composable
+private fun OfficialWebsitesSection() {
+    val context = LocalContext.current
+
+    var selectedLink by remember {
+        mutableStateOf<OfficialWebsiteLink?>(null)
+    }
+
+    Column(
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+
+        // Section heading
+        Column(
+            verticalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            Text(
+                text = "Official Websites",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Text(
+                text = "Everything about MyLife, just one tap away.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        // Intro banner
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(22.dp),
+            color = MaterialTheme.colorScheme.primaryContainer
+                .copy(alpha = 0.55f)
+        ) {
+            Row(
+                modifier = Modifier.padding(17.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Surface(
+                    modifier = Modifier.size(48.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.primary
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = Icons.Outlined.Language,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.size(25.dp)
+                        )
+                    }
+                }
+
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                ) {
+                    Text(
+                        text = "MyLife on the Web",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+
+                    Text(
+                        text = "Discover features, updates, support and more.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+
+        // Website category cards
+        officialWebsiteGroups.forEach { group ->
+
+            val categoryIcon = when (group.title) {
+                "Product" -> Icons.Outlined.Apps
+                "Explore" -> Icons.Outlined.Explore
+                "Support" -> Icons.Outlined.HelpOutline
+                "Legal" -> Icons.Outlined.Gavel
+                else -> Icons.Outlined.Language
+            }
+
+            val categoryDescription = when (group.title) {
+                "Product" -> "Explore everything MyLife offers"
+                "Explore" -> "Learn more about our project"
+                "Support" -> "We're here whenever you need help"
+                "Legal" -> "Policies and important information"
+                else -> "Explore official resources"
+            }
+
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .animateContentSize(),
+                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor =
+                        MaterialTheme.colorScheme.surfaceContainerLow
+                ),
+                elevation = CardDefaults.cardElevation(
+                    defaultElevation = 0.dp
+                )
+            ) {
+                Column {
+
+                    // Category header
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                horizontal = 16.dp,
+                                vertical = 16.dp
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(13.dp)
+                    ) {
+                        Surface(
+                            modifier = Modifier.size(44.dp),
+                            shape = RoundedCornerShape(14.dp),
+                            color = MaterialTheme.colorScheme.secondaryContainer
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = categoryIcon,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    modifier = Modifier.size(23.dp)
+                                )
+                            }
+                        }
+
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                        ) {
+                            Text(
+                                text = group.title,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+
+                            Text(
+                                text = categoryDescription,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Surface(
+                            shape = RoundedCornerShape(50.dp),
+                            color = MaterialTheme.colorScheme.secondaryContainer
+                        ) {
+                            Text(
+                                text = "${group.links.size}",
+                                modifier = Modifier.padding(
+                                    horizontal = 11.dp,
+                                    vertical = 5.dp
+                                ),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer
+                            )
+                        }
+                    }
+
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant
+                            .copy(alpha = 0.45f)
+                    )
+
+                    // Website links
+                    group.links.forEachIndexed { index, link ->
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable(
+                                    interactionSource = remember {
+                                        MutableInteractionSource()
+                                    },
+                                    indication = ripple()
+                                ) {
+                                    selectedLink = link
+                                }
+                                .padding(
+                                    horizontal = 18.dp,
+                                    vertical = 14.dp
+                                ),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+
+                            Text(
+                                text = link.title,
+                                modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+
+                            Icon(
+                                imageVector = Icons.Outlined.OpenInNew,
+                                contentDescription = "Open ${link.title}",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+
+                        if (index != group.links.lastIndex) {
+                            HorizontalDivider(
+                                modifier = Modifier.padding(
+                                    horizontal = 16.dp
+                                ),
+                                thickness = 0.6.dp,
+                                color = MaterialTheme.colorScheme.outlineVariant
+                                    .copy(alpha = 0.35f)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Website confirmation dialog
+    selectedLink?.let { link ->
+
+        AlertDialog(
+            onDismissRequest = {
+                selectedLink = null
+            },
+
+            icon = {
+                Surface(
+                    modifier = Modifier.size(58.dp),
+                    shape = RoundedCornerShape(19.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = Icons.Outlined.OpenInNew,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(27.dp)
+                        )
+                    }
+                }
+            },
+
+            title = {
+                Text(
+                    text = "Open Official Website?",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            },
+
+            text = {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = "You're about to leave the MyLife app and open this official website page.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    // Selected website preview
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(15.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(13.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(11.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Language,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(23.dp)
+                            )
+
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(3.dp)
+                            ) {
+                                Text(
+                                    text = link.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+
+                                Text(
+                                    text = "my-life-android-mobile-app.vercel.app",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+
+                    Text(
+                        text = "The page will open in your default browser.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            },
+
+            confirmButton = {
+                Button(
+                    onClick = {
+                        val url = MYLIFE_WEBSITE.trimEnd('/') + link.path
+
+                        selectedLink = null
+
+                        context.startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse(url)
+                            )
+                        )
+                    },
+                    shape = RoundedCornerShape(13.dp)
+                ) {
+                    Text("Continue")
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Icon(
+                        imageVector = Icons.Outlined.OpenInNew,
+                        contentDescription = null,
+                        modifier = Modifier.size(17.dp)
+                    )
+                }
+            },
+
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        selectedLink = null
+                    }
+                ) {
+                    Text("Cancel")
+                }
+            },
+
+            shape = RoundedCornerShape(26.dp),
+            containerColor = MaterialTheme.colorScheme.surface,
+            tonalElevation = 6.dp
         )
     }
 }

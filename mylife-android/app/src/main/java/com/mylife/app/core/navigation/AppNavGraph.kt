@@ -1,13 +1,18 @@
 package com.mylife.app.core.navigation
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
@@ -410,7 +415,11 @@ fun AppNavGraph(
         composable(AppDestination.DASHBOARD) {
             MainAppScaffold(
                 currentRoute = AppDestination.DASHBOARD,
-                navController = navController
+                navController = navController,
+                onLogoutClick = {
+                    authViewModel.logout()
+                },
+                isLoggingOut = isLoggingOut
             ) {
                 DashboardScreen(
                     onNotificationsClick = {
@@ -453,7 +462,11 @@ fun AppNavGraph(
         composable(AppDestination.TASKS) {
             MainAppScaffold(
                 currentRoute = AppDestination.TASKS,
-                navController = navController
+                navController = navController,
+                onLogoutClick = {
+                    authViewModel.logout()
+                },
+                isLoggingOut = isLoggingOut
             ) {
                 TaskScreen(
                     onBackClick = {
@@ -492,7 +505,11 @@ fun AppNavGraph(
 
             MainAppScaffold(
                 currentRoute = AppDestination.CALENDAR,
-                navController = navController
+                navController = navController,
+                onLogoutClick = {
+                    authViewModel.logout()
+                },
+                isLoggingOut = isLoggingOut
             ) {
                 CalendarScreen(
                     viewModel = calendarViewModel,
@@ -536,7 +553,11 @@ fun AppNavGraph(
 
             MainAppScaffold(
                 currentRoute = AppDestination.FINANCE,
-                navController = navController
+                navController = navController,
+                onLogoutClick = {
+                    authViewModel.logout()
+                },
+                isLoggingOut = isLoggingOut
             ) {
                 FinanceScreen(
                     viewModel = financeViewModel,
@@ -654,7 +675,11 @@ fun AppNavGraph(
         composable(AppDestination.MORE) {
             MainAppScaffold(
                 currentRoute = AppDestination.MORE,
-                navController = navController
+                navController = navController,
+                onLogoutClick = {
+                    authViewModel.logout()
+                },
+                isLoggingOut = isLoggingOut
             ) {
                 MoreScreen(
                     onNavigate = { route ->
@@ -702,8 +727,12 @@ fun AppNavGraph(
             val habitViewModel: HabitViewModel = hiltViewModel()
 
             MainAppScaffold(
-                currentRoute = AppDestination.MORE,
-                navController = navController
+                currentRoute = AppDestination.HABITS,
+                navController = navController,
+                onLogoutClick = {
+                    authViewModel.logout()
+                },
+                isLoggingOut = isLoggingOut
             ) {
                 HabitsScreen(
                     viewModel = habitViewModel,
@@ -785,8 +814,12 @@ fun AppNavGraph(
             val goalViewModel: GoalViewModel = hiltViewModel()
 
             MainAppScaffold(
-                currentRoute = AppDestination.MORE,
-                navController = navController
+                currentRoute = AppDestination.GOALS,
+                navController = navController,
+                onLogoutClick = {
+                    authViewModel.logout()
+                },
+                isLoggingOut = isLoggingOut
             ) {
                 GoalsScreen(
                     viewModel = goalViewModel,
@@ -868,8 +901,12 @@ fun AppNavGraph(
 
         composable(AppDestination.NOTES) {
             MainAppScaffold(
-                currentRoute = AppDestination.MORE,
-                navController = navController
+                currentRoute = AppDestination.NOTES,
+                navController = navController,
+                onLogoutClick = {
+                    authViewModel.logout()
+                },
+                isLoggingOut = isLoggingOut
             ) {
                 NotesScreen(
                     onBackClick = {
@@ -907,8 +944,12 @@ fun AppNavGraph(
             val journalState by journalViewModel.uiState.collectAsState()
 
             MainAppScaffold(
-                currentRoute = AppDestination.MORE,
-                navController = navController
+                currentRoute = AppDestination.JOURNAL,
+                navController = navController,
+                onLogoutClick = {
+                    authViewModel.logout()
+                },
+                isLoggingOut = isLoggingOut
             ) {
                 JournalScreen(
                     state = journalState,
@@ -987,8 +1028,12 @@ fun AppNavGraph(
             val documentViewModel: DocumentViewModel = hiltViewModel()
 
             MainAppScaffold(
-                currentRoute = AppDestination.MORE,
-                navController = navController
+                currentRoute = AppDestination.DOCUMENTS,
+                navController = navController,
+                onLogoutClick = {
+                    authViewModel.logout()
+                },
+                isLoggingOut = isLoggingOut
             ) {
                 DocumentScreen(
                     viewModel = documentViewModel,
@@ -1065,7 +1110,11 @@ fun AppNavGraph(
         composable(AppDestination.NOTIFICATIONS) {
             MainAppScaffold(
                 currentRoute = AppDestination.NOTIFICATIONS,
-                navController = navController
+                navController = navController,
+                onLogoutClick = {
+                    authViewModel.logout()
+                },
+                isLoggingOut = isLoggingOut
             ) {
                 NotificationScreen(
                     onBackClick = {
@@ -1078,7 +1127,13 @@ fun AppNavGraph(
         // PROFILE
         composable(AppDestination.PROFILE) {
 
-            val profileViewModel: ProfileViewModel = hiltViewModel()
+            // Reuse the ProfileViewModel scoped to the Dashboard entry.
+            val dashboardEntry = remember(navController) {
+                navController.getBackStackEntry(AppDestination.DASHBOARD)
+            }
+
+            val profileViewModel: ProfileViewModel =
+                hiltViewModel(dashboardEntry)
 
             ProfileScreen(
                 viewModel = profileViewModel,
@@ -1113,12 +1168,13 @@ fun AppNavGraph(
         // EDIT PROFILE
         composable(AppDestination.EDIT_PROFILE) {
 
-            val profileEntry = remember {
-                navController.getBackStackEntry(AppDestination.PROFILE)
+            // Use the same instance as the drawer and Profile screen.
+            val dashboardEntry = remember(navController) {
+                navController.getBackStackEntry(AppDestination.DASHBOARD)
             }
 
             val profileViewModel: ProfileViewModel =
-                hiltViewModel(profileEntry)
+                hiltViewModel(dashboardEntry)
 
             EditProfileScreen(
                 viewModel = profileViewModel,
@@ -1168,48 +1224,142 @@ fun AppNavGraph(
 // MAIN APP SCAFFOLD
 // ----------------------------------------------------
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MainAppScaffold(
     currentRoute: String,
     navController: NavHostController,
+    onLogoutClick: () -> Unit,
+    isLoggingOut: Boolean,
     content: @Composable () -> Unit
 ) {
-    Scaffold(
-        bottomBar = {
-            NavigationBar {
-                bottomDestinations.forEach { destination ->
-                    NavigationBarItem(
-                        selected = currentRoute == destination.route,
-                        onClick = {
-                            navController.navigate(destination.route) {
-                                popUpTo(AppDestination.DASHBOARD) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        icon = {
-                            Text(
-                                text = destination.symbol,
-                                style = MaterialTheme.typography.titleLarge
+    // Share the profile ViewModel using the Dashboard navigation entry.
+    val dashboardEntry = remember(navController) {
+        navController.getBackStackEntry(AppDestination.DASHBOARD)
+    }
+
+    val profileViewModel: ProfileViewModel =
+        hiltViewModel(dashboardEntry)
+
+    val profileState by profileViewModel.uiState.collectAsState()
+
+    val drawerUserName = profileState.profile?.name
+        ?.trim()
+        .orEmpty()
+        .ifBlank { "MyLife member" }
+
+    val drawerUserEmail = profileState.profile?.email
+        ?.trim()
+        .orEmpty()
+        .ifBlank { "View your profile" }
+
+    val title = when (currentRoute) {
+        AppDestination.DASHBOARD -> "Home"
+        AppDestination.TASKS -> "Tasks"
+        AppDestination.CALENDAR -> "Calendar"
+        AppDestination.FINANCE -> "Finance"
+        AppDestination.MORE -> "Explore"
+        AppDestination.HABITS -> "Habits"
+        AppDestination.GOALS -> "Goals"
+        AppDestination.NOTES -> "Notes"
+        AppDestination.JOURNAL -> "Journal"
+        AppDestination.DOCUMENTS -> "Documents"
+        AppDestination.NOTIFICATIONS -> "Notifications"
+        else -> "MyLife"
+    }
+
+    MyLifeNavigationDrawer(
+        currentRoute = currentRoute,
+
+        userName = drawerUserName,
+        userEmail = drawerUserEmail,
+        onNavigate = { route ->
+            navController.navigate(route) {
+                popUpTo(AppDestination.DASHBOARD) {
+                    saveState = true
+                }
+                launchSingleTop = true
+                restoreState = true
+            }
+        },
+        onLogout = onLogoutClick,
+        isLoggingOut = isLoggingOut
+    ) { onMenuClick ->
+
+        Scaffold(
+            topBar = {
+                CenterAlignedTopAppBar(
+                    title = {
+                        Text(
+                            title,
+                            fontWeight = FontWeight.Bold
+                        )
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onMenuClick) {
+                            Icon(
+                                Icons.Outlined.Menu,
+                                contentDescription = "Open navigation drawer"
                             )
-                        },
-                        label = {
-                            Text(destination.label)
-                        },
-                        alwaysShowLabel = true
+                        }
+                    },
+                    actions = {
+                        IconButton(
+                            onClick = {
+                                navController.navigate(
+                                    AppDestination.NOTIFICATIONS
+                                ) {
+                                    launchSingleTop = true
+                                }
+                            }
+                        ) {
+                            Icon(
+                                Icons.Outlined.NotificationsNone,
+                                contentDescription = "Notifications"
+                            )
+                        }
+                    },
+                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.background
                     )
+                )
+            },
+            bottomBar = {
+                NavigationBar {
+                    bottomDestinations.forEach { destination ->
+                        NavigationBarItem(
+                            selected = currentRoute == destination.route,
+                            onClick = {
+                                navController.navigate(destination.route) {
+                                    popUpTo(AppDestination.DASHBOARD) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            icon = {
+                                Text(
+                                    destination.symbol,
+                                    style = MaterialTheme.typography.titleLarge
+                                )
+                            },
+                            label = {
+                                Text(destination.label)
+                            },
+                            alwaysShowLabel = true
+                        )
+                    }
                 }
             }
-        }
-    ) { innerPadding ->
-        androidx.compose.foundation.layout.Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            content()
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+            ) {
+                content()
+            }
         }
     }
 }
@@ -1271,11 +1421,15 @@ private fun MoreContent(
 @Composable
 private fun AdditionalModuleScreen(
     title: String,
-    navController: NavHostController
+    navController: NavHostController,
+    onLogoutClick: () -> Unit,
+    isLoggingOut: Boolean
 ) {
     MainAppScaffold(
         currentRoute = AppDestination.MORE,
-        navController = navController
+        navController = navController,
+        onLogoutClick = onLogoutClick,
+        isLoggingOut = isLoggingOut
     ) {
         PlaceholderContent(title)
     }
